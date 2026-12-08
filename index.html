@@ -685,6 +685,29 @@ button { font-family: var(--fonte); cursor: pointer; border: none; }
   height: 16px;
 }
 
+/* Pacote único (Airbnb) */
+.pacote-unico {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.pacote-preco {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--azul-principal);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.pacote-preco span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cinza-texto);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
 /* Tab 2 — Corretor expandido */
 .tab-corretor-intro {
   max-width: 800px;
@@ -1359,7 +1382,7 @@ button { font-family: var(--fonte); cursor: pointer; border: none; }
 <!-- ══════════ PACOTES ══════════ -->
 <section class="secao-pacotes" id="pacotes">
   <div class="container">
-    <div class="secao-titulo reveal"><h2>Pacotes a partir de R$ 400.</h2></div>
+    <div class="secao-titulo reveal"><h2>Pacotes a partir de R$ 700.</h2></div>
     <p class="secao-subtitulo reveal">Cada espaço tem uma necessidade. Escolha o pacote que faz sentido pro seu e a gente conversa sobre os detalhes.</p>
 
     <div class="tabs-container reveal">
@@ -1370,119 +1393,27 @@ button { font-family: var(--fonte); cursor: pointer; border: none; }
 
     <!-- Tab 1: Airbnb -->
     <div class="tab-content active" id="tab-airbnb">
-      <div class="pacotes-grid">
-        <div class="pacote-card reveal">
-          <h3>Pacote Essencial</h3>
-          <p class="pacote-desc">Pra quem quer sair das fotos de celular e ter um anúncio profissional.</p>
-          <ul class="pacote-itens">
-            <li>Até 15 fotos profissionais do espaço interno</li>
-            <li>1 vídeo tour do apartamento (até 60 segundos)</li>
-            <li>Edição profissional de cor e luz</li>
-            <li>Fotos otimizadas pro formato do Airbnb</li>
-          </ul>
-          <a href="https://wa.me/5582998244189?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20do%20%C3%80%20Primeira%20Vista%20e%20gostaria%20um%20or%C3%A7amento." target="_blank" class="pacote-btn"><svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Quero esse pacote</a>
-        </div>
+      <div class="pacote-unico">
         <div class="pacote-card destaque reveal">
-          <span class="pacote-badge">Mais escolhido</span>
-          <h3>Pacote Completo</h3>
-          <p class="pacote-desc">Pra quem quer um anúncio que se destaca de verdade na busca.</p>
+          <h3>Pacote Fotográfico</h3>
+          <p class="pacote-preco"><span>a partir de</span> R$ 700</p>
+          <p class="pacote-desc">Pra quem quer sair das fotos de celular e ter um anúncio que se destaca de verdade na busca.</p>
           <ul class="pacote-itens">
-            <li>Até 25 fotos profissionais (internas e externas)</li>
-            <li>1 vídeo tour do espaço (até 90 segundos)</li>
-            <li>Fotos da fachada e áreas comuns do prédio</li>
-            <li>Mapa visual de localização com pontos de referência (praia, shopping, supermercado, restaurantes)</li>
-            <li>Edição profissional completa</li>
+            <li>35 fotos editadas profissionalmente</li>
+            <li>Vídeo tour de 60 segundos</li>
+            <li>Edição profissional de cor e luz</li>
           </ul>
-          <a href="https://wa.me/5582998244189?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20do%20%C3%80%20Primeira%20Vista%20e%20gostaria%20um%20or%C3%A7amento." target="_blank" class="pacote-btn"><svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Quero esse pacote</a>
-        </div>
-        <div class="pacote-card reveal">
-          <h3>Pacote Premium</h3>
-          <p class="pacote-desc">Pra imóveis de alto padrão que precisam de um anúncio à altura.</p>
-          <ul class="pacote-itens">
-            <li>Até 35 fotos profissionais (internas, externas, detalhes)</li>
-            <li>1 vídeo tour completo (até 2 minutos)</li>
-            <li>Fotos aéreas com drone</li>
-            <li>Mapa visual de localização com pontos de referência</li>
-            <li>Vídeo aéreo do entorno (até 30 segundos)</li>
-            <li>Edição premium com tratamento individual por foto</li>
-            <li>Fotos em horário dourado (golden hour) pra sensação de aconchego e sofisticação</li>
-          </ul>
-          <a href="https://wa.me/5582998244189?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20do%20%C3%80%20Primeira%20Vista%20e%20gostaria%20um%20or%C3%A7amento." target="_blank" class="pacote-btn"><svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Quero esse pacote</a>
+          <a href="https://wa.me/5582998244189?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20do%20%C3%80%20Primeira%20Vista%20e%20gostaria%20um%20or%C3%A7amento." target="_blank" class="pacote-btn"><svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Pedir orçamento no WhatsApp</a>
         </div>
       </div>
     </div>
 
     <!-- Tab 2: Corretor -->
     <div class="tab-content" id="tab-corretor">
-      <div class="tab-corretor-intro reveal">
+      <div class="tab-personalizado reveal">
         <p>Vender imóvel de alto padrão é um jogo diferente. O comprador exigente decide com base em detalhes que só material profissional consegue transmitir. E o mercado de Maceió e litoral de Alagoas tá em plena expansão de condomínios e casas de luxo, com concorrência crescendo a cada mês.</p>
-        <p>A gente trabalha com dois formatos: sessão avulsa pra corretores que querem material profissional pontual, e pacote mensal recorrente pra corretores que querem estar sempre com material de alto nível pronto pra cada novo imóvel captado.</p>
-      </div>
-
-      <div class="formato-titulo reveal">Formato 1 — Sessão Avulsa</div>
-      <div class="pacotes-grid">
-        <div class="pacote-card destaque reveal">
-          <span class="pacote-badge">Mais escolhido</span>
-          <h3>Sessão Completa</h3>
-          <p class="pacote-desc">Pra qualquer imóvel que precisa de material profissional pra se destacar nos portais e redes sociais.</p>
-          <ul class="pacote-itens">
-            <li>Fotos profissionais do imóvel — quantas forem necessárias</li>
-            <li>2 vídeos de tour pelo imóvel com edição profissional</li>
-            <li>Fotos e vídeo aéreo com drone</li>
-            <li>Edição profissional de cor, luz e enquadramento</li>
-            <li>Fotos otimizadas pra portais (OLX, Viva Real, Zap Imóveis)</li>
-          </ul>
-          <a href="https://wa.me/5582998244189?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20do%20%C3%80%20Primeira%20Vista%20e%20gostaria%20um%20or%C3%A7amento." target="_blank" class="pacote-btn"><svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Quero esse pacote</a>
-        </div>
-        <div class="pacote-card reveal">
-          <h3>Apresentação Premium</h3>
-          <p class="pacote-desc">Pra imóveis de alto padrão. O corretor apresenta o espaço com câmera profissional de cinema e produção completa.</p>
-          <ul class="pacote-itens">
-            <li>Fotos profissionais ilimitadas conforme necessidade do imóvel</li>
-            <li>3 vídeos do imóvel com edição cinematográfica</li>
-            <li>Vídeo de apresentação com o corretor (roteiro elaborado pela nossa equipe)</li>
-            <li>Fotos em horário dourado (golden hour) e blue hour (noturna)</li>
-            <li>Fotos e vídeo aéreo com drone</li>
-            <li>Cortes verticais editados pra Instagram Reels</li>
-          </ul>
-          <a href="https://wa.me/5582998244189?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20do%20%C3%80%20Primeira%20Vista%20e%20gostaria%20um%20or%C3%A7amento." target="_blank" class="pacote-btn"><svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Quero esse pacote</a>
-        </div>
-      </div>
-      <p class="formato-nota reveal">O preço de cada sessão avulsa varia conforme o tamanho do imóvel, a quantidade de fotos necessária e a complexidade da produção. Fale com a gente que a gente monta a proposta específica pro seu imóvel.</p>
-
-      <hr class="formato-separador">
-
-      <div class="formato-titulo reveal">Formato 2 — Pacote Mensal Recorrente</div>
-      <div class="mensal-intro reveal">
-        <p>Ideal pro corretor que fecha imóveis novos com frequência e quer estar sempre com material de alto nível pronto pra publicar. Você não precisa negociar preço toda vez que capta um imóvel novo: a gente já tá contratado, é só acionar.</p>
-      </div>
-      <div class="mensal-como reveal">
-        <h4>Como funciona:</h4>
-        <ul>
-          <li>Você fecha um pacote mensal com quantidade de sessões inclusas por mês</li>
-          <li>Cada vez que capta um imóvel novo, aciona a gente</li>
-          <li>Atendimento prioritário: agenda em até 5 dias após acionamento</li>
-          <li>Se precisar de mais sessões dentro do mês, cobrança avulsa com desconto de fidelidade</li>
-        </ul>
-      </div>
-      <div class="mensal-entrega reveal">
-        <h4>O que está incluso em cada sessão do pacote:</h4>
-        <ul>
-          <li>Fotos profissionais do imóvel — quantas forem necessárias</li>
-          <li>Vídeo tour com edição profissional</li>
-          <li>Fotos e vídeo aéreo com drone</li>
-          <li>Edição profissional de cor, luz e enquadramento</li>
-          <li>Fotos otimizadas pra portais e redes sociais</li>
-        </ul>
-      </div>
-      <div class="vantagens-grid reveal">
-        <div class="vantagem-item">Previsibilidade de custo mensal fixo</div>
-        <div class="vantagem-item">Prioridade no agendamento</div>
-        <div class="vantagem-item">Preço por sessão muito menor que avulsa</div>
-        <div class="vantagem-item">Zero burocracia: aciona e pronto</div>
-      </div>
-      <div style="text-align:center; margin-top: 32px;" class="reveal">
-        <a href="https://wa.me/5582998244189?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20do%20%C3%80%20Primeira%20Vista%20e%20gostaria%20um%20or%C3%A7amento." target="_blank" class="pacote-btn" style="display:inline-flex;"><svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Falar sobre pacote mensal</a>
+        <p>Cada imóvel é único. Entre em contato para um orçamento personalizado.</p>
+        <a href="https://wa.me/5582998244189?text=Ol%C3%A1%2C%20vim%20do%20Instagram%20do%20%C3%80%20Primeira%20Vista%20e%20gostaria%20um%20or%C3%A7amento." target="_blank" class="btn-primary"><svg class="wpp-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Pedir orçamento no WhatsApp</a>
       </div>
     </div>
 
