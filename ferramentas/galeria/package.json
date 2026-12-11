@@ -1,0 +1,13 @@
+{
+  "name": "galeria-a-primeira-vista",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "album": "node novo-album.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^1.0.0",
+    "archiver": "^7.0.1",
+    "sharp": "^0.34.0"
+  }
+}
