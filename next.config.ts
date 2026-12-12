@@ -1,11 +1,16 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  async rewrites() {
+  async headers() {
     return [
-      // Álbuns de clientes: /galeria/nome-do-album abre a página da galeria.
-      // (Provisório: quando o sistema de entregas existir, vira uma página do Next.)
-      { source: '/galeria/:slug', destination: '/galeria/index.html' },
+      {
+        // Painel e álbuns: fora dos buscadores e sem poder ser embutidos em outro site.
+        source: '/:area(painel|galeria)/:resto*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+        ],
+      },
     ];
   },
 };
