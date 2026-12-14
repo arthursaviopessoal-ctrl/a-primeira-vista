@@ -73,11 +73,16 @@ input:not([type=hidden]) { display: block; width: 100%; margin-top: 6px; padding
 progress { width: 100%; height: 10px; accent-color: var(--azul); margin-bottom: 10px; }
 
 .fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.fotos button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--borda); }
+.fotos .foto { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--borda); }
 .fotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fotos button:hover { box-shadow: 0 0 0 3px rgba(0,102,255,0.35); }
-.fotos button.capa { box-shadow: 0 0 0 3px var(--azul); }
+.fotos .foto:hover { box-shadow: 0 0 0 3px rgba(0,102,255,0.35); }
+.fotos .foto.capa { box-shadow: 0 0 0 3px var(--azul); }
 .fotos span { position: absolute; left: 8px; bottom: 8px; padding: 2px 10px; border-radius: 50px; background: var(--azul); color: #fff; font-size: 0.78rem; font-weight: 700; }
+
+.fotos .sugerir { display: block; width: 100%; margin-top: 6px; padding: 7px 6px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--borda); color: var(--texto); font-size: 0.82rem; font-weight: 700; }
+.fotos .sugerir:hover:not(:disabled) { background: var(--azul-claro); color: var(--azul); }
+.fotos .sugerir.ativa { background: var(--azul); box-shadow: none; color: #fff; }
+.fotos .sugerir.ativa:hover { background: var(--azul-hover); color: #fff; }
 
 .perigo { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--borda); }
 

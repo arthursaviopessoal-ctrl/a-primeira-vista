@@ -34,7 +34,10 @@ export type Foto = {
   cor: string | null;
   mini_url: string | null;
   tela_url: string | null;
+  sugerida: boolean; // sugestão de capa para o Airbnb
 };
+
+export const MAX_SUGESTOES = 2;
 
 export type DadosDoAlbum = { titulo: string; cliente: string; local: string; data: string };
 

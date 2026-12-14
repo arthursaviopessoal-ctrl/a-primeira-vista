@@ -51,6 +51,7 @@ const TABELAS = `
     bytes_leves integer not null default 0,
     unique (album_id, drive_id)
   );
+  alter table fotos add column if not exists sugerida boolean not null default false;
   create table if not exists tentativas (
     chave text not null,
     em timestamptz not null default now()

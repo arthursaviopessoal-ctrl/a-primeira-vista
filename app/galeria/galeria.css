@@ -32,7 +32,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-.capa h1, .abertura h2, .ambiente-topo h2, .fechamento h2, .tela-estado h1 {
+.capa h1, .abertura h2, .sugestoes h2, .ambiente-topo h2, .fechamento h2, .tela-estado h1 {
   font-family: var(--serifa);
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -156,6 +156,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .abertura p { font-size: 1.1rem; color: var(--cinza-texto); line-height: 1.8; margin-bottom: 28px; max-width: 520px; }
 .abertura-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .abertura-acoes small { font-size: 0.88rem; color: var(--cinza-texto); font-weight: 600; }
+
+/* ─── Sugestões de capa (Airbnb) ─────────── */
+.sugestoes { background: var(--creme-2); padding: clamp(40px, 5vw, 68px) 0; margin-bottom: clamp(20px, 3vw, 36px); }
+.sugestoes-topo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px clamp(24px, 5vw, 72px); align-items: end; margin-bottom: clamp(22px, 3vw, 34px); }
+.sugestoes h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.05; text-wrap: balance; }
+.sugestoes p { color: var(--cinza-texto); font-size: 1.05rem; max-width: 520px; }
+.sugestoes-fotos { display: flex; flex-wrap: wrap; gap: var(--vao); }
+@media (max-width: 760px) { .sugestoes-topo { grid-template-columns: 1fr; } }
 
 /* ─── Menu de ambientes ──────────────────── */
 .menu {

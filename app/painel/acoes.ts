@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import { atualizarDoDrive, buscarAlbum, criarAlbum, ehId, excluirAlbum, type DadosDoAlbum } from '@/lib/albuns';
+import { atualizarDoDrive, buscarAlbum, criarAlbum, ehId, excluirAlbum, MAX_SUGESTOES, type DadosDoAlbum } from '@/lib/albuns';
 import { consultar } from '@/lib/db';
 import { ErroDoDrive, idDaPasta } from '@/lib/drive';
 import { abrirSessao, exigirLogin, fecharSessao, gerarHash, podeTentar, senhaDoPainelConfere } from '@/lib/seguranca';
@@ -90,6 +90,20 @@ export async function escolherCapa(f: FormData) {
   const foto = String(f.get('foto') ?? '');
   if (ehId(foto)) {
     await consultar('update albuns set capa_id = $2 where id = $1 and exists (select 1 from fotos where id = $2 and album_id = $1)', [album.id, foto]);
+  }
+  revalidatePath(`/painel/albuns/${album.id}`);
+}
+
+// Marca ou desmarca a foto como sugestão de capa do Airbnb (no máximo duas).
+export async function alternarSugestao(f: FormData) {
+  const album = await albumDoFormulario(f);
+  const foto = String(f.get('foto') ?? '');
+  if (ehId(foto)) {
+    await consultar(
+      `update fotos set sugerida = not sugerida where id = $2 and album_id = $1
+       and (sugerida or (select count(*) from fotos where album_id = $1 and sugerida) < $3)`,
+      [album.id, foto, MAX_SUGESTOES],
+    );
   }
   revalidatePath(`/painel/albuns/${album.id}`);
 }

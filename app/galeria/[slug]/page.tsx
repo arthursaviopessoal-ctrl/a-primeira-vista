@@ -52,6 +52,7 @@ export default async function PaginaDoAlbum({ params }: Props) {
         mini: f.mini_url!,
         tela: f.tela_url!,
         original: linkDoArquivo(f.drive_id),
+        sugerida: f.sugerida,
       }))}
     />
   );

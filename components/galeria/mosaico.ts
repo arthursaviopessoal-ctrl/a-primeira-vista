@@ -1,4 +1,4 @@
-export type FotoDaGaleria = { nome: string; secao: string; tamanho: number; r: number; cor: string; mini: string; tela: string; original: string };
+export type FotoDaGaleria = { nome: string; secao: string; tamanho: number; r: number; cor: string; mini: string; tela: string; original: string; sugerida: boolean };
 export type FotoNumerada = FotoDaGaleria & { i: number };
 type Peca = { f: FotoNumerada; w: number; h: number };
 

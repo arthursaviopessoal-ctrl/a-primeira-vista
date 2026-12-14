@@ -24,6 +24,8 @@ export default function Album({ titulo, local, data, pasta, capa, previa, fotos:
   }, [fotos]);
   const comNome = useMemo(() => grupos.filter((g) => g.nome), [grupos]);
 
+  const sugeridas = useMemo(() => fotos.filter((f) => f.sugerida), [fotos]);
+
   // ─── Capa ───────────────────────────────────
   const fotoDaCapa = useRef<HTMLImageElement>(null);
   const [pronta, setPronta] = useState(false);
@@ -78,6 +80,7 @@ export default function Album({ titulo, local, data, pasta, capa, previa, fotos:
   }, [abrir, fotos.length]);
 
   const vistas = useRef(new Set<number>());
+  const sugeridasVistas = useRef(new Set<number>());
   const mensagem = `Olá! Recebi o álbum "${titulo}" da À Primeira Vista e queria falar com vocês.`;
 
   return (
@@ -117,6 +120,26 @@ export default function Album({ titulo, local, data, pasta, capa, previa, fotos:
             </div>
           </div>
         </section>
+
+        {sugeridas.length > 0 && (
+          <section className="sugestoes">
+            <div className="container">
+              <div className="sugestoes-topo">
+                <h2>{sugeridas.length > 1 ? 'Sugestões de capa para o seu Airbnb' : 'Sugestão de capa para o seu Airbnb'}</h2>
+                <p>
+                  {sugeridas.length > 1
+                    ? 'Estas são as duas fotos que melhor mostram a beleza do seu espaço para o hóspede. Considere usá-las como capa do anúncio.'
+                    : 'Esta é a foto que melhor mostra a beleza do seu espaço para o hóspede. Considere usá-la como capa do anúncio.'}
+                </p>
+              </div>
+              <div className="sugestoes-fotos">
+                {medida && emLinha(sugeridas, medida).map(({ f, w, h }, k) => (
+                  <Peca key={f.i} f={f} w={w} h={h} atraso={k * 0.06} grande={Math.max(w, h) * medida.dpr > 1000} vistas={sugeridasVistas.current} abrir={abrir} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {comNome.length > 1 && <Menu grupos={comNome} />}
 
@@ -159,6 +182,14 @@ export default function Album({ titulo, local, data, pasta, capa, previa, fotos:
       {previa && <div className="previa">Prévia: este álbum ainda está fora do ar</div>}
     </>
   );
+}
+
+// Sugestões: lado a lado na mesma altura; no celular, uma embaixo da outra.
+function emLinha(fotos: FotoNumerada[], { W, vao, tela }: { W: number; vao: number; tela: number }) {
+  if (W < 600) return fotos.map((f) => ({ f, w: W, h: Math.min(W / f.r, W * 1.25) }));
+  const soma = fotos.reduce((s, f) => s + f.r, 0);
+  const h = Math.min((W - vao * (fotos.length - 1)) / soma, tela * 0.82);
+  return fotos.map((f) => ({ f, w: f.r * h, h }));
 }
 
 function Peca({ f, w, h, atraso, grande, vistas, abrir }: { f: FotoNumerada; w: number; h: number; atraso: number; grande: boolean; vistas: Set<number>; abrir: (i: number) => void }) {

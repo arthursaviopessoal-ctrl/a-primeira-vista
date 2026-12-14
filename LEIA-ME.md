@@ -24,7 +24,8 @@ Site em [Next.js](https://nextjs.org), hospedado na Vercel.
 1. No Drive, separe as fotos em subpastas (`01 Fachada`, `02 Sala`…). Cada uma vira um ambiente.
 2. Compartilhe a pasta como **Qualquer pessoa com o link**.
 3. Em `/painel`, clique em **Nova entrega** e cole o link. Deixe a página aberta até as fotos entrarem.
-4. Confira o álbum, clique em **Colocar no ar** e copie o link para o cliente.
+4. Se for Airbnb, marque até duas fotos em **Sugerir p/ Airbnb** para o álbum mostrar as sugestões de capa.
+5. Confira o álbum, clique em **Colocar no ar** e copie o link para o cliente.
 
 Os originais ficam no Drive e os downloads vêm de lá: se a pasta for apagada ou deixar de ser
 compartilhada, o álbum abre, mas o download para. A senha protege a página do álbum, não a pasta do Drive.

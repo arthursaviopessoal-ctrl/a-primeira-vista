@@ -1,12 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { alternarPublicacao, escolherCapa, excluir, salvarDados, salvarSenha, sincronizar } from '../../acoes';
+import { alternarPublicacao, alternarSugestao, escolherCapa, excluir, salvarDados, salvarSenha, sincronizar } from '../../acoes';
 import CopiarLink from '@/components/painel/CopiarLink';
 import Formulario from '@/components/painel/Formulario';
 import Importador from '@/components/painel/Importador';
 import Topo from '@/components/painel/Topo';
-import { buscarAlbum, fotosDoAlbum } from '@/lib/albuns';
+import { buscarAlbum, fotosDoAlbum, MAX_SUGESTOES } from '@/lib/albuns';
 import { linkDaPasta } from '@/lib/drive';
 import { exigirLogin } from '@/lib/seguranca';
 
@@ -20,6 +20,7 @@ export default async function Entrega({ params }: { params: Promise<{ id: string
   const prontas = fotos.filter((f) => f.status === 'pronta');
   const capa = prontas.find((f) => f.id === album.capa_id) ?? prontas[0];
   const ambientes = [...new Set(prontas.map((f) => f.secao))];
+  const sugeridas = prontas.filter((f) => f.sugerida).length;
   const caminho = `/galeria/${album.slug}`;
   const id = <input type="hidden" name="id" value={album.id} />;
 
@@ -80,17 +81,21 @@ export default async function Entrega({ params }: { params: Promise<{ id: string
         {prontas.length > 0 && (
           <section>
             <h2>Fotos</h2>
-            <p className="sub">Clique numa foto para usar como capa.</p>
+            <p className="sub">Clique numa foto para usar como capa do álbum.</p>
+            <p className="sub">Para a seção de capa do Airbnb, escolha até duas em “Sugerir p/ Airbnb”. <strong>{sugeridas} de {MAX_SUGESTOES} escolhidas.</strong>{sugeridas === 0 && ' Sem escolha, a seção não aparece para o cliente.'}</p>
             {ambientes.map((nome) => (
               <div key={nome}>
                 {nome && <h3>{nome}</h3>}
                 <div className="fotos">
                   {prontas.filter((f) => f.secao === nome).map((f) => (
-                    <form key={f.id} action={escolherCapa}>
+                    <form key={f.id}>
                       {id}<input type="hidden" name="foto" value={f.id} />
-                      <button className={f.id === capa?.id ? 'capa' : ''} aria-label={`Usar ${f.nome} como capa`} title={f.nome}>
+                      <button formAction={escolherCapa} className={`foto ${f.id === capa?.id ? 'capa' : ''}`} aria-label={`Usar ${f.nome} como capa do álbum`} title={f.nome}>
                         <img src={f.mini_url!} alt="" loading="lazy" />
                         {f.id === capa?.id && <span>Capa</span>}
+                      </button>
+                      <button formAction={alternarSugestao} className={`sugerir ${f.sugerida ? 'ativa' : ''}`} aria-pressed={f.sugerida} disabled={!f.sugerida && sugeridas >= MAX_SUGESTOES}>
+                        {f.sugerida ? '✓ Capa do Airbnb' : 'Sugerir p/ Airbnb'}
                       </button>
                     </form>
                   ))}
