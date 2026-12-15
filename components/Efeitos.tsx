@@ -41,7 +41,14 @@ export default function Efeitos() {
     const dados = document.getElementById('dados-section');
     if (dados) contadorObserver.observe(dados);
 
+    // Topo transparente sobre a foto de abertura; fica sólido ao rolar
+    const topo = document.getElementById('topo');
+    const aoRolar = () => topo?.classList.toggle('solido', window.scrollY > 40);
+    aoRolar();
+    window.addEventListener('scroll', aoRolar, { passive: true });
+
     return () => {
+      window.removeEventListener('scroll', aoRolar);
       observer.disconnect();
       contadorObserver.disconnect();
       quadros.forEach(cancelAnimationFrame);

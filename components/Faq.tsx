@@ -24,10 +24,6 @@ const PERGUNTAS = [
     resposta: 'Sim. As fotos são suas. Pode usar no Airbnb, Booking, OLX, Viva Real, Zap Imóveis, Instagram, site pessoal, material impresso, onde quiser.',
   },
   {
-    pergunta: 'Como funciona o pacote mensal pra corretor?',
-    resposta: 'Você fecha um valor fixo mensal com quantidade de sessões inclusas. Cada vez que capta um imóvel novo, aciona a gente e a gente agenda em até 5 dias. Você paga menos por sessão do que na versão avulsa e tem prioridade no atendimento.',
-  },
-  {
     pergunta: 'Vocês fazem nota fiscal?',
     resposta: 'Sim.',
   },
@@ -37,9 +33,15 @@ export default function Faq() {
   const [aberta, setAberta] = useState<number | null>(null);
 
   return (
-    <section className="secao-faq" id="faq">
-      <div className="container">
-        <div className="secao-titulo reveal"><h2>Dúvidas frequentes</h2></div>
+    <section className="secao" id="faq">
+      <div className="container faq">
+        <div className="cabecalho">
+          <p className="etiqueta reveal">Dúvidas</p>
+          <h2 className="titulo reveal">
+            Dúvidas{' '}
+            <em>frequentes.</em>
+          </h2>
+        </div>
         <div className="faq-lista">
           {PERGUNTAS.map((p, i) => (
             <div key={p.pergunta} className={`faq-item reveal${aberta === i ? ' aberto' : ''}`}>
