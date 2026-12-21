@@ -8,13 +8,14 @@ import { IconeBaixar } from './icones';
 import { planejar, type FotoDaGaleria, type FotoNumerada } from './mosaico';
 import Visor from './Visor';
 
-type Props = { titulo: string; local: string; data: string; pasta: string; capa: number; previa: boolean; fotos: FotoDaGaleria[] };
+export type VideoDoAlbum = { player: string; baixar: string; deitado: boolean };
+type Props = { titulo: string; local: string; data: string; pasta: string; capa: number; previa: boolean; fotos: FotoDaGaleria[]; video: VideoDoAlbum | null };
 type Grupo = { nome: string; id: string; fotos: FotoNumerada[] };
 
 const SITE = 'https://www.fotoaprimeiravista.com.br';
 const plural = (n: number) => `${n} ${n === 1 ? 'foto' : 'fotos'}`;
 
-export default function Album({ titulo, local, data, pasta, capa, previa, fotos: recebidas }: Props) {
+export default function Album({ titulo, local, data, pasta, capa, previa, fotos: recebidas, video }: Props) {
   const fotos = useMemo<FotoNumerada[]>(() => recebidas.map((f, i) => ({ ...f, i })), [recebidas]);
   // Agrupa por ambiente, na ordem em que aparecem
   const grupos = useMemo<Grupo[]>(() => {
@@ -97,7 +98,7 @@ export default function Album({ titulo, local, data, pasta, capa, previa, fotos:
         </div>
         <div className="capa-texto">
           <div className="container">
-            <span className="etiqueta sobe d1">Álbum de fotos · {plural(fotos.length)}</span>
+            <span className="etiqueta sobe d1">Álbum de fotos · {plural(fotos.length)}{video && ' · vídeo tour'}</span>
             <h1 className="sobe d2">{titulo}</h1>
             <div className="capa-meta sobe d3">{[local, data].filter(Boolean).map((t) => <span key={t}>{t}</span>)}</div>
           </div>
@@ -106,6 +107,8 @@ export default function Album({ titulo, local, data, pasta, capa, previa, fotos:
       </header>
 
       <main>
+        {video && <VideoTour video={video} />}
+
         <section className="abertura">
           <div className="container">
             <h2>Suas fotos estão <span>prontas!</span></h2>
@@ -181,6 +184,51 @@ export default function Album({ titulo, local, data, pasta, capa, previa, fotos:
       <Visor fotos={fotos} atual={atual} ir={ir} fechar={fechar} />
       {previa && <div className="previa">Prévia: este álbum ainda está fora do ar</div>}
     </>
+  );
+}
+
+// Vídeo tour do Google Drive, dentro de uma moldura de celular.
+// O player só carrega quando a seção chega perto da tela.
+function VideoTour({ video }: { video: VideoDoAlbum }) {
+  const secao = useRef<HTMLElement>(null);
+  const [perto, setPerto] = useState(false);
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPerto(true); obs.disconnect(); } }, { rootMargin: '400px 0px' });
+    obs.observe(secao.current!);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <section ref={secao} className={`video-tour${video.deitado ? ' deitado' : ''}`}>
+      <div className="container">
+        <div className="video-texto">
+          <span className="video-rotulo">Vídeo tour</span>
+          <h2>Seu imóvel em <span>movimento.</span></h2>
+          <p>Um passeio pelo espaço, pronto pra postar no Instagram, no Reels ou no seu anúncio. Dê o play aqui ou baixe o arquivo em alta qualidade.</p>
+          <div className="abertura-acoes">
+            <a className="botao botao-azul" href={video.baixar} target="_blank" rel="noopener"><IconeBaixar />Baixar o vídeo</a>
+          </div>
+        </div>
+        <div className="celular" aria-label="Vídeo tour do imóvel">
+          <span className="celular-botao b1" aria-hidden="true" />
+          <span className="celular-botao b2" aria-hidden="true" />
+          <span className="celular-botao b3" aria-hidden="true" />
+          <div className="celular-tela">
+            {perto && (
+              <iframe
+                src={video.player}
+                title="Vídeo tour do imóvel"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            )}
+            <span className="celular-ilha" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

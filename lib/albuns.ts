@@ -3,7 +3,7 @@ import { randomInt, randomUUID } from 'node:crypto';
 import { del, put } from '@vercel/blob';
 import sharp from 'sharp';
 import { consultar, transacao } from './db';
-import { baixarOriginal, baixarPrevia, lerPasta, type FotoDoDrive } from './drive';
+import { baixarOriginal, baixarPrevia, lerPasta, type FotoDoDrive, type VideoDoDrive } from './drive';
 
 export type Album = {
   id: string;
@@ -16,6 +16,8 @@ export type Album = {
   senha_hash: string | null;
   publicado: boolean;
   capa_id: string | null;
+  videos: VideoDoDrive[]; // o que está na pasta "Vídeo Tour" do Drive
+  video_id: string | null; // o vídeo escolhido para aparecer no álbum (ou nenhum)
   criado_em: Date;
 };
 
@@ -87,13 +89,13 @@ async function gravarFotos(c: { query: (t: string, v: unknown[]) => Promise<unkn
 }
 
 export async function criarAlbum(dados: DadosDoAlbum, pasta: string, senhaHash: string | null) {
-  const { nome, fotos } = await lerPasta(pasta);
+  const { nome, fotos, videos } = await lerPasta(pasta);
   const id = randomUUID();
   const titulo = dados.titulo || nome;
   await transacao(async (c) => {
     await c.query(
-      `insert into albuns (id, slug, titulo, cliente, local, data, drive_pasta, senha_hash) values ($1,$2,$3,$4,$5,$6,$7,$8)`,
-      [id, criarSlug(titulo), titulo, dados.cliente, dados.local, dados.data, pasta, senhaHash],
+      `insert into albuns (id, slug, titulo, cliente, local, data, drive_pasta, senha_hash, videos) values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+      [id, criarSlug(titulo), titulo, dados.cliente, dados.local, dados.data, pasta, senhaHash, JSON.stringify(videos)],
     );
     await gravarFotos(c, id, fotos);
   });
@@ -107,8 +109,14 @@ async function apagarArquivos(urls: (string | null)[]) {
 
 // Relê a pasta do Drive: entra o que é novo, sai o que foi apagado.
 export async function atualizarDoDrive(album: Album) {
-  const { fotos } = await lerPasta(album.drive_pasta);
+  const { fotos, videos } = await lerPasta(album.drive_pasta);
   const removidas = await transacao(async (c) => {
+    // Se o vídeo escolhido saiu da pasta, o álbum fica sem vídeo.
+    await c.query(
+      `update albuns set videos = $2::jsonb,
+         video_id = case when video_id = any($3) then video_id else null end where id = $1`,
+      [album.id, JSON.stringify(videos), videos.map((v) => v.driveId)],
+    );
     const r = await c.query<{ mini_url: string | null; tela_url: string | null }>(
       'delete from fotos where album_id = $1 and not (drive_id = any($2)) returning mini_url, tela_url',
       [album.id, fotos.map((f) => f.driveId)],

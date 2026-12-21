@@ -4,7 +4,7 @@ import { cache } from 'react';
 import Album from '@/components/galeria/Album';
 import PedirSenha from '@/components/galeria/PedirSenha';
 import { buscarAlbum, fotosDoAlbum } from '@/lib/albuns';
-import { linkDaPasta, linkDoArquivo } from '@/lib/drive';
+import { linkDaPasta, linkDoArquivo, linkDoPlayer } from '@/lib/drive';
 import { albumLiberado, estaLogado } from '@/lib/seguranca';
 
 // Sempre consulta o banco: tirar do ar ou trocar a senha vale na hora.
@@ -34,6 +34,7 @@ export default async function PaginaDoAlbum({ params }: Props) {
   const { album } = r;
   const prontas = (await fotosDoAlbum(album.id)).filter((f) => f.status === 'pronta');
   if (!prontas.length) notFound();
+  const video = album.videos.find((v) => v.driveId === album.video_id);
   // Só vai para o navegador o que a página mostra.
   return (
     <Album
@@ -43,6 +44,11 @@ export default async function PaginaDoAlbum({ params }: Props) {
       pasta={linkDaPasta(album.drive_pasta)}
       capa={Math.max(0, prontas.findIndex((f) => f.id === album.capa_id))}
       previa={!album.publicado}
+      video={video ? {
+        player: linkDoPlayer(video.driveId),
+        baixar: linkDoArquivo(video.driveId),
+        deitado: Boolean(video.largura && video.altura && video.largura > video.altura),
+      } : null}
       fotos={prontas.map((f) => ({
         nome: f.nome,
         secao: f.secao,

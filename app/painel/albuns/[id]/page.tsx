@@ -1,16 +1,29 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { alternarPublicacao, alternarSugestao, escolherCapa, excluir, salvarDados, salvarSenha, sincronizar } from '../../acoes';
+import { alternarPublicacao, alternarSugestao, escolherCapa, escolherVideo, excluir, salvarDados, salvarSenha, sincronizar } from '../../acoes';
 import CopiarLink from '@/components/painel/CopiarLink';
 import Formulario from '@/components/painel/Formulario';
 import Importador from '@/components/painel/Importador';
 import Topo from '@/components/painel/Topo';
 import { buscarAlbum, fotosDoAlbum, MAX_SUGESTOES } from '@/lib/albuns';
-import { linkDaPasta } from '@/lib/drive';
+import { linkDaPasta, linkDoVideo, type VideoDoDrive } from '@/lib/drive';
 import { exigirLogin } from '@/lib/seguranca';
 
 export const maxDuration = 60;
+
+function detalhes(v: VideoDoDrive) {
+  const partes: string[] = [];
+  if (v.duracao) {
+    const s = Math.round(v.duracao / 1000);
+    partes.push(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+  }
+  if (v.largura && v.altura) partes.push(v.largura > v.altura ? 'horizontal' : 'vertical');
+  if (v.tamanho) partes.push(`${Math.max(1, Math.round(v.tamanho / 1048576))} MB`);
+  // Sem duração, o Google ainda não terminou de processar: o player pode não tocar por alguns minutos.
+  if (!v.duracao) partes.push('o Google ainda está processando, releia a pasta daqui a pouco');
+  return partes.join(' · ');
+}
 
 export default async function Entrega({ params }: { params: Promise<{ id: string }> }) {
   await exigirLogin();
@@ -77,6 +90,35 @@ export default async function Entrega({ params }: { params: Promise<{ id: string
             </section>
           </div>
         </div>
+
+        <section className="cartao">
+          <h2>Vídeo tour</h2>
+          {album.videos.length === 0 ? (
+            <p>Nenhum vídeo na pasta. Para entregar o vídeo tour, crie no Drive, dentro da pasta deste cliente, uma pasta chamada <strong>Vídeo Tour</strong>, coloque o vídeo nela e clique em “Reler pasta”.</p>
+          ) : (
+            <>
+              <p>{album.video_id ? 'Este vídeo aparece no topo do álbum, numa moldura de celular.' : 'Escolha o vídeo que vai aparecer no topo do álbum. Sem escolha, a seção de vídeo não aparece para o cliente.'}</p>
+              <ul className="videos">
+                {album.videos.map((v) => {
+                  const escolhido = v.driveId === album.video_id;
+                  return (
+                    <li key={v.driveId} className={escolhido ? 'escolhido' : ''}>
+                      <div>
+                        <strong>{v.nome}</strong>
+                        <span>{detalhes(v)} · <a href={linkDoVideo(v.driveId)} target="_blank" rel="noopener noreferrer">Ver no Drive</a></span>
+                      </div>
+                      <form action={escolherVideo}>
+                        {id}<input type="hidden" name="video" value={escolhido ? '' : v.driveId} />
+                        <button className={`botao ${escolhido ? '' : 'claro'}`} aria-pressed={escolhido}>{escolhido ? '✓ No álbum' : 'Mostrar no álbum'}</button>
+                      </form>
+                    </li>
+                  );
+                })}
+              </ul>
+              {album.video_id && <p className="sub">Para tirar o vídeo do álbum, clique em “✓ No álbum”.</p>}
+            </>
+          )}
+        </section>
 
         {prontas.length > 0 && (
           <section>

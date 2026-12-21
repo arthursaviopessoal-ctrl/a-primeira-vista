@@ -108,6 +108,16 @@ export async function alternarSugestao(f: FormData) {
   revalidatePath(`/painel/albuns/${album.id}`);
 }
 
+// Escolhe qual vídeo da pasta "Vídeo Tour" aparece no álbum (vazio = nenhum).
+export async function escolherVideo(f: FormData) {
+  const album = await albumDoFormulario(f);
+  const video = String(f.get('video') ?? '');
+  if (!video || album.videos.some((v) => v.driveId === video)) {
+    await consultar('update albuns set video_id = $2 where id = $1', [album.id, video || null]);
+  }
+  revalidatePath(`/painel/albuns/${album.id}`);
+}
+
 export async function sincronizar(_: Resposta, f: FormData): Promise<Resposta> {
   const album = await albumDoFormulario(f);
   try {

@@ -52,6 +52,8 @@ const TABELAS = `
     unique (album_id, drive_id)
   );
   alter table fotos add column if not exists sugerida boolean not null default false;
+  alter table albuns add column if not exists videos jsonb not null default '[]'::jsonb;
+  alter table albuns add column if not exists video_id text;
   create table if not exists tentativas (
     chave text not null,
     em timestamptz not null default now()
